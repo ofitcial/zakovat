@@ -177,12 +177,12 @@
     [data-font="space"]      { --font-main: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; }
     [data-font="newsreader"] { --font-main: 'Newsreader', Georgia, serif; }
 
-   * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       min-height: 100vh;
@@ -194,7 +194,6 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Lock background scrolling completely when Settings or Auth sheet is open */
     html.modal-open,
     body.modal-open {
       overflow: hidden !important;
@@ -500,7 +499,6 @@
       margin-top: 0.1rem;
     }
 
-    /* Special Jonli Chat CTA Button inside LIVE section */
     .live-chat-cta-btn {
       margin-top: 0.85rem;
       width: 100%;
@@ -794,7 +792,7 @@
     }
 
     /* =====================================================================
-       MUSOBAQALAR SECTION (UPCOMING & PAST COMPETITIONS)
+       MUSOBAQALAR SECTION
     ===================================================================== */
     .comp-event-card {
       background: var(--bg-soft);
@@ -916,7 +914,7 @@
     }
 
     /* =====================================================================
-       TEAM PROFILE, REACTIONS (ACCOUNT-ONLY + 0/2 BADGE) & COMMENTS
+       TEAM PROFILE, REACTIONS & COMMENTS
     ===================================================================== */
     .back-btn {
       height: 38px;
@@ -940,7 +938,6 @@
       transform: scale(0.96);
     }
 
-    /* Redesigned Counter Pill [0/2] */
     .react-quota-pill {
       display: inline-flex;
       align-items: center;
@@ -1075,7 +1072,7 @@
     }
 
     /* =====================================================================
-       JONLI CHAT (FIXED MESSAGE DISPLAY + IPHONE EMOJIS)
+       JONLI CHAT
     ===================================================================== */
     .chat-feed {
       background: var(--bg-soft);
@@ -1292,7 +1289,7 @@
     }
 
     /* =====================================================================
-       BOTTOM NAVIGATION BAR: [LIVE] // [MUSOBAQALAR]
+       BOTTOM NAVIGATION BAR
     ===================================================================== */
     .bottom-nav-dock {
       position: fixed;
@@ -1339,7 +1336,7 @@
     }
 
     /* =====================================================================
-       BOTTOM SHEETS (SETTINGS & AUTH)
+       BOTTOM SHEETS
     ===================================================================== */
     .sheet-backdrop {
       position: fixed;
@@ -1601,6 +1598,9 @@
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
       z-index: 250;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
       box-shadow: var(--shadow-lg);
     }
@@ -1615,7 +1615,6 @@
   <div class="winter-layer" id="winterLayer" aria-hidden="true"></div>
 
   <div class="phone-shell">
-    <!-- Sticky Top Bar -->
     <header class="mobile-topbar">
       <div class="brand" onclick="goHome()">
         <div class="brand-mark" id="brandLogoSlot"></div>
@@ -1632,10 +1631,8 @@
       </div>
     </header>
 
-    <!-- Main Viewport -->
     <main class="phone-content" id="appMain"></main>
 
-    <!-- Bottom Navigation Bar: [LIVE] // [Musobaqalar] -->
     <nav class="bottom-nav-dock" id="bottomNav">
       <button class="bnav-btn active" data-tab="live" onclick="switchTab('live')">
         <span id="navIcoLive"></span>
@@ -1648,10 +1645,8 @@
     </nav>
   </div>
 
-  <!-- Shared Backdrop -->
   <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeAllSheets()"></div>
 
-  <!-- Settings Bottom Sheet -->
   <section class="bottom-sheet" id="settingsSheet" aria-modal="true">
     <div class="sheet-handle"></div>
     <div class="sheet-head">
@@ -1743,7 +1738,6 @@
     </div>
   </section>
 
-  <!-- Register / Login Bottom Sheet -->
   <section class="bottom-sheet" id="authSheet" aria-modal="true">
     <div class="sheet-handle"></div>
     <div class="sheet-head">
@@ -1753,7 +1747,6 @@
     <div id="authSheetBody"></div>
   </section>
 
-  <!-- Moderator / Admin Panel Bottom Sheet -->
   <section class="bottom-sheet" id="modSheet" aria-modal="true">
     <div class="sheet-handle"></div>
     <div class="sheet-head">
@@ -1766,34 +1759,21 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // CRISP, CLEAR SEMANTIC ICONS (LUCIDE-STYLE STANDARD UI GLYPHS)
-    // =========================================================================
     const ICONS = {
-      // Broadcast / Live Signal Icon
       brandPulse: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>`,
-      // Gear Icon for Settings
       settings: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
-      // Profile User Icon
       user: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
       userSm: `<svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
-      // Team Roster Icon
       users: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-      // Trophy & Calendar Icons for Competitions
       trophy: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
       calendar: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
       award: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
       close: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
       back: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
-      // Live Broadcast Icon for Bottom Nav [LIVE]
       liveSignal: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>`,
-      // Trophy Icon for Bottom Nav [Musobaqalar]
       navTrophy: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
-      // Standings Bar Chart Icon
       podium: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>`,
-      // Rounds List Icon
       layers: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>`,
-      // Chat Speech Bubble Icon
       chat: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
       clock: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
       check: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
@@ -1808,30 +1788,22 @@
       logout: `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>`
     };
 
-    // =========================================================================
-    // AUTHENTIC ZAKOVAT (STYLIZED FLAME + BOLD ZAKOVAT WORDMARK)
-    // & YOSH KITOBXON (OPEN BOOK + KNOWLEDGE RAYS + YOSH KITOBXON EMBLEM)
-    // =========================================================================
     const COMPETITION_LOGOS = {
       zakovat: `
         <svg class="comp-emblem-svg" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Official Zakovat Stylized Torch Flame -->
           <path d="M90 12C90 12 106 27 106 42C106 51.5 99.5 58 91.5 59.5C94.5 54 94 47.5 89.5 42.5C85.5 47 84 52.5 86 58.5C78.5 56 74 49 74 41C74 28.5 90 12 90 12Z" fill="var(--primary)"/>
           <path d="M90 25C90 25 97 33 97 41C97 45.5 94 49 90 50C86 49 83 45.5 83 41C83 33 90 25 90 25Z" fill="var(--text)"/>
-          <!-- Official Bold Geometric ZAKOVAT Wordmark -->
           <text x="90" y="83" text-anchor="middle" fill="var(--text)" font-family="'Plus Jakarta Sans', 'Space Grotesk', sans-serif" font-weight="800" font-size="23" letter-spacing="2.5">ZAKOVAT</text>
           <rect x="44" y="91" width="92" height="3" rx="1.5" fill="var(--primary)"/>
         </svg>
       `,
       kitobxon: `
         <svg class="comp-emblem-svg" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Official Yosh Kitobxon Open Book & Knowledge Star Emblem -->
           <path d="M90 13L92.4 19.6L99 22L92.4 24.4L90 31L87.6 24.4L81 22L87.6 19.6L90 13Z" fill="var(--primary)"/>
           <path d="M56 33C68 30 80 32.5 90 39C100 32.5 112 30 124 33V58C112 55 100 57.5 90 64C80 57.5 68 55 56 58V33Z" stroke="var(--text)" stroke-width="2.6" stroke-linejoin="round"/>
           <path d="M90 39V64" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M64 41C71 39.8 78 40.5 83 43" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
           <path d="M116 41C109 39.8 102 40.5 97 43" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
-          <!-- Yosh Kitobxon Official Title -->
           <text x="90" y="84" text-anchor="middle" fill="var(--text)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16.5" letter-spacing="1.2">YOSH KITOBXON</text>
           <rect x="48" y="91" width="84" height="3" rx="1.5" fill="var(--primary)"/>
         </svg>
@@ -1856,6 +1828,10 @@
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
         : null;
 
+    function isModUser(u) {
+      return Boolean(u && String(u.role || "").toLowerCase().trim() === "moderator");
+    }
+
     function normalizeLoginEmail(identifier) {
       const clean = String(identifier || "").trim();
       if (clean.includes("@")) return clean.toLowerCase();
@@ -1872,14 +1848,16 @@
         }
       },
       async syncSession() {
-        if (!sb) return this.getCurrentUser();
+        const cached = this.getCurrentUser();
+        if (!sb) return cached;
         try {
-          const { data: { user } } = await sb.auth.getUser();
+          const { data: { session } } = await sb.auth.getSession();
+          const user = session?.user;
           if (!user) {
             localStorage.removeItem("comp_auth_user");
             return null;
           }
-          const { data: profile } = await sb
+          const { data: profile, error: profErr } = await sb
             .from("profiles")
             .select("full_name, role")
             .eq("id", user.id)
@@ -1889,7 +1867,7 @@
             user.user_metadata?.full_name ||
             (user.email ? user.email.split("@")[0] : "Foydalanuvchi");
 
-          if (!profile) {
+          if (!profile && !profErr) {
             await sb.from("profiles").upsert({
               id: user.id,
               full_name: fallbackName,
@@ -1897,50 +1875,34 @@
             });
           }
 
+          const resolvedRole = String(
+            profile?.role || (cached && cached.id === user.id ? cached.role : "user")
+          ).toLowerCase().trim();
+
           const mapped = {
             id: user.id,
             name: profile?.full_name || fallbackName,
             identifier: user.email || fallbackName,
-            role: profile?.role || "user",
+            role: resolvedRole,
             createdAt: user.created_at || new Date().toISOString()
           };
           localStorage.setItem("comp_auth_user", JSON.stringify(mapped));
           return mapped;
         } catch (e) {
-          return this.getCurrentUser();
+          return cached;
         }
       },
       async login({ identifier, password }) {
-        if (!sb) {
-          const cleanId = identifier.trim();
-          const user = {
-            id: "usr_" + btoa(unescape(encodeURIComponent(cleanId))).slice(0, 10),
-            name: cleanId.includes("@") ? cleanId.split("@")[0] : cleanId,
-            identifier: cleanId,
-            role: "user",
-            createdAt: new Date().toISOString()
-          };
-          localStorage.setItem("comp_auth_user", JSON.stringify(user));
-          return user;
-        }
+        if (!sb) throw new Error("Supabase ulanmagan");
         const email = normalizeLoginEmail(identifier);
-        const { error } = await sb.auth.signInWithPassword({ email, password });
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        if (!data.session) throw new Error("Sessiya ochilmadi. Supabase'da Confirm email ni o'chiring.");
         return await this.syncSession();
       },
       async register({ fullName, identifier, password }) {
+        if (!sb) throw new Error("Supabase ulanmagan");
         const cleanName = fullName.trim();
-        if (!sb) {
-          const user = {
-            id: "usr_" + Date.now().toString(36),
-            name: cleanName,
-            identifier: identifier.trim(),
-            role: "user",
-            createdAt: new Date().toISOString()
-          };
-          localStorage.setItem("comp_auth_user", JSON.stringify(user));
-          return user;
-        }
         const email = normalizeLoginEmail(identifier);
         const { data, error } = await sb.auth.signUp({
           email,
@@ -1950,6 +1912,9 @@
           }
         });
         if (error) throw error;
+        if (!data.session) {
+          throw new Error("Supabase'da 'Confirm email' ni OFF qiling va qayta kiring.");
+        }
         if (data.user) {
           await sb.from("profiles").upsert({
             id: data.user.id,
@@ -2250,9 +2215,6 @@
       }
     };
 
-    // =========================================================================
-    // UPCOMING & PAST COMPETITIONS DATA FOR [Musobaqalar] SECTION
-    // =========================================================================
     const COMPETITIONS_ARCHIVE = {
       upcoming: [
         {
@@ -2333,9 +2295,6 @@
       ]
     };
 
-    // =========================================================================
-    // DEFAULT DATA
-    // =========================================================================
     const DEFAULT_COMPETITIONS = {
       zakovat: { id: "zakovat", is_active: true, started_at: new Date(Date.now() - 84 * 60000).toISOString() },
       kitobxon: { id: "kitobxon", is_active: false, started_at: null }
@@ -2503,16 +2462,13 @@
       }
     ];
 
-    // =========================================================================
-    // STATE
-    // =========================================================================
     const state = {
       lang: localStorage.getItem("m_lang") || "uz",
       theme: localStorage.getItem("m_theme") || "black-red-white",
       winter: localStorage.getItem("m_winter") === "on" ? "on" : "off",
       font: localStorage.getItem("m_font") || "jakarta",
       selectedComp: "zakovat",
-      activeTab: "live", // 'live' | 'competitions'
+      activeTab: "live",
       inLiveChat: false,
       selectedTeamId: null,
       teamSubTab: "info",
@@ -2537,7 +2493,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function escapeHtml(str) {
@@ -2548,9 +2504,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // =========================================================================
-    // WINTER SNOWFLAKES INITIALIZER
-    // =========================================================================
     function initWinterSnowflakes() {
       const layer = document.getElementById("winterLayer");
       if (!layer || layer.children.length > 0) return;
@@ -2567,9 +2520,6 @@
       layer.innerHTML = flakes.join("");
     }
 
-    // =========================================================================
-    // SHEETS & BACKGROUND SCROLL LOCK
-    // =========================================================================
     function lockBackgroundScroll(lock) {
       if (lock) {
         document.documentElement.classList.add("modal-open");
@@ -2597,7 +2547,10 @@
     }
 
     function openModSheet() {
-      if (!state.user || state.user.role !== "moderator") return;
+      if (!isModUser(state.user)) {
+        showToast("Faqat moderatorlar uchun");
+        return;
+      }
       closeAllSheets();
       renderModSheet();
       lockBackgroundScroll(true);
@@ -2628,7 +2581,7 @@
       const modBtn = document.getElementById("modPanelBtn");
       if (modBtn) {
         modBtn.innerHTML = ICONS.shieldAdmin;
-        modBtn.style.display = state.user && state.user.role === "moderator" ? "grid" : "none";
+        modBtn.style.display = isModUser(state.user) ? "grid" : "none";
       }
 
       const accBtn = document.getElementById("accountBtn");
@@ -2698,21 +2651,37 @@
       renderAuthSheet();
     }
 
+    async function manualRefreshRole() {
+      state.user = await window.AuthSystem.syncSession();
+      renderStaticIcons();
+      renderAuthSheet();
+      render();
+      showToast(isModUser(state.user) ? "Moderator huquqi faollashdi!" : "Profil yangilandi");
+    }
+
     function renderAuthSheet() {
       const title = document.getElementById("authSheetTitle");
       const body = document.getElementById("authSheetBody");
 
       if (state.user) {
         title.textContent = t("authSignedInTitle");
+        const isMod = isModUser(state.user);
         body.innerHTML = `
-          <div style="background:var(--bg-soft);border:1px solid var(--border-subtle);border-radius:12px;padding:1rem;margin-bottom:0.9rem;display:flex;align-items:center;gap:0.75rem;">
-            <div class="icon-circle-btn" style="pointer-events:none;">${ICONS.user}</div>
-            <div>
-              <div style="font-size:0.95rem;font-weight:700;" class="lit-text">${escapeHtml(state.user.name)}</div>
-              <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(state.user.identifier)}</div>
+          <div style="background:var(--bg-soft);border:1px solid var(--border-subtle);border-radius:12px;padding:1rem;margin-bottom:0.9rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.75rem;min-width:0;">
+              <div class="icon-circle-btn" style="pointer-events:none;">${ICONS.user}</div>
+              <div style="min-width:0;">
+                <div style="font-size:0.95rem;font-weight:700;" class="lit-text">${escapeHtml(state.user.name)}</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;">${escapeHtml(state.user.identifier)}</div>
+              </div>
             </div>
+            <span class="rank-badge-sm">${isMod ? "MODERATOR" : "USER"}</span>
           </div>
-          <button class="m-submit" onclick="handleLogout()">${ICONS.logout}<span>${t("authLogoutBtn")}</span></button>
+          <div style="display:flex;flex-direction:column;gap:0.55rem;">
+            ${isMod ? `<button class="m-submit" onclick="openModSheet()">${ICONS.shieldAdmin}<span>Moderator Panelni ochish</span></button>` : ""}
+            <button class="option-pill" onclick="manualRefreshRole()">Huquqlarni yangilash (Sync)</button>
+            <button class="m-submit" style="background:var(--bg-soft);color:var(--text);border:1px solid var(--border);" onclick="handleLogout()">${ICONS.logout}<span>${t("authLogoutBtn")}</span></button>
+          </div>
         `;
         return;
       }
@@ -2768,9 +2737,6 @@
       render();
     }
 
-    // =========================================================================
-    // HELPERS
-    // =========================================================================
     function formatDuration(startedAt) {
       if (!startedAt) return t("notActive");
       const diffMs = Math.max(0, Date.now() - new Date(startedAt).getTime());
@@ -2823,9 +2789,6 @@
       return /^[\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u.test(trimmed);
     }
 
-    // =========================================================================
-    // SUPABASE & STORAGE SYNC (PRESERVES LOCAL CHAT MESSAGES & SUPPORTERS)
-    // =========================================================================
     async function syncFromSupabase() {
       if (!sb) return;
       try {
@@ -2859,8 +2822,7 @@
             };
           });
         }
-        if (mRes.data && mRes.data.length) {
-          // Merge remote messages with any unsynced local messages so sent messages never vanish
+        if (mRes.data) {
           const remoteIds = new Set(mRes.data.map((m) => m.id));
           const localOnly = state.chat.filter((m) => !remoteIds.has(m.id));
           state.chat = [...mRes.data, ...localOnly].sort(
@@ -2876,17 +2838,6 @@
       } catch (e) {}
     }
 
-    window.addEventListener("storage", (e) => {
-      if (e.key === "mock_comp_state" && e.newValue) state.competitions = JSON.parse(e.newValue);
-      if (e.key === "mock_comp_teams" && e.newValue) state.teams = JSON.parse(e.newValue);
-      if (e.key === "mock_comp_chat" && e.newValue) state.chat = JSON.parse(e.newValue);
-      if (e.key === "mock_comp_restricted" && e.newValue) state.restrictedDevices = JSON.parse(e.newValue);
-      render();
-    });
-
-    // =========================================================================
-    // NAVIGATION & INTERACTIONS
-    // =========================================================================
     function goHome() {
       state.selectedTeamId = null;
       state.inLiveChat = false;
@@ -2955,7 +2906,6 @@
       render();
     }
 
-    // Reactions: ACCOUNT USERS ONLY + 0/2 Quota Pill
     async function toggleReaction(teamId, type) {
       if (!state.user) {
         showToast(t("loginToReactToast"));
@@ -3007,7 +2957,6 @@
       }
     }
 
-    // Team Comments
     async function postTeamComment(e, teamId) {
       e.preventDefault();
       if (!state.user) {
@@ -3031,7 +2980,6 @@
       render();
     }
 
-    // Jonli Chat + iPhone Emoji System (Fixed Message Sending & Rendering)
     function toggleEmojiDrawer() {
       state.emojiDrawerOpen = !state.emojiDrawerOpen;
       render();
@@ -3088,7 +3036,7 @@
       if (sb) {
         try {
           const { error } = await sb.from("comp_chat").insert(newMsg);
-          if (error) showToast(error.message);
+          if (error) showToast("Xatolik: " + error.message);
         } catch (e) {}
       }
     }
@@ -3103,16 +3051,12 @@
       sendChatMessage(val);
     }
 
-    // =========================================================================
-    // PAGE 1: [LIVE] SECTION (LIVE COMPETITIONS ONLY + SPECIAL CHAT BUTTON)
-    // =========================================================================
     function renderLiveSection(activeComp, compTeams) {
       const leader = compTeams[0];
       const chatMsgsCount = state.chat.filter((m) => m.comp_id === state.selectedComp).length;
 
       return `
         <div class="smooth-view">
-          <!-- Live Match Telemetry & Progress -->
           <div class="section-card">
             <div class="section-head">
               <h2 class="section-title">${ICONS.clock}<span>${state.selectedComp === "zakovat" ? t("comp1Name") : t("comp2Name")}</span></h2>
@@ -3146,7 +3090,6 @@
               </div>
             </div>
 
-            <!-- Special Jonli Chat Button on LIVE Section -->
             <button
               type="button"
               class="live-chat-cta-btn ${activeComp.is_active ? "" : "closed"}"
@@ -3158,7 +3101,6 @@
             </button>
           </div>
 
-          <!-- Live Standings Table -->
           <div class="section-card">
             <div class="section-head">
               <div>
@@ -3211,7 +3153,6 @@
             </div>
           </div>
 
-          <!-- Live Round-by-Round Breakdown -->
           <div class="section-card">
             <div class="section-head">
               <div>
@@ -3250,9 +3191,6 @@
       `;
     }
 
-    // =========================================================================
-    // PAGE 2: [Musobaqalar] SECTION (UPCOMING & PAST COMPETITIONS + REWARDS)
-    // =========================================================================
     function renderCompetitionsSection() {
       const rewards = COMPETITION_REWARDS[state.selectedComp] || COMPETITION_REWARDS.zakovat;
       const rewardsSub =
@@ -3260,7 +3198,6 @@
 
       return `
         <div class="smooth-view">
-          <!-- Upcoming Competitions -->
           <div class="section-card">
             <div class="section-head">
               <div>
@@ -3291,7 +3228,6 @@
             </div>
           </div>
 
-          <!-- Past Competitions -->
           <div class="section-card">
             <div class="section-head">
               <div>
@@ -3321,7 +3257,6 @@
             </div>
           </div>
 
-          <!-- Winner Rewards -->
           <div class="section-card">
             <div class="section-head">
               <div>
@@ -3350,9 +3285,6 @@
       `;
     }
 
-    // =========================================================================
-    // PAGE 3: TEAM PROFILE (ACCOUNT-ONLY REACTIONS + [0/2] PILL + COMMENTS)
-    // =========================================================================
     function renderTeamDetail(team) {
       const sorted = [...state.teams]
         .filter((x) => x.comp_id === team.comp_id)
@@ -3542,9 +3474,6 @@
       `;
     }
 
-    // =========================================================================
-    // PAGE 4: JONLI CHAT VIEW (OPENED FROM [LIVE] SECTION BUTTON)
-    // =========================================================================
     function renderChatPage(comp) {
       const msgs = state.chat.filter((m) => m.comp_id === comp.id);
       const restriction = getMyRestriction();
@@ -3661,9 +3590,6 @@
       `;
     }
 
-    // =========================================================================
-    // MASTER RENDER
-    // =========================================================================
     function render() {
       const main = document.getElementById("appMain");
       const c1 = state.competitions.zakovat || DEFAULT_COMPETITIONS.zakovat;
@@ -3696,7 +3622,6 @@
           : renderCompetitionsSection();
 
       main.innerHTML = `
-        <!-- Competition Logo Showcase (Official Zakovat & Yosh Kitobxon Emblems) -->
         <section class="comp-hero-card smooth-view">
           <div class="comp-logo-stage">
             <div class="logo-stage-top">
@@ -3751,7 +3676,7 @@
     // =========================================================================
     function renderModSheet() {
       const body = document.getElementById("modSheetBody");
-      if (!body || !state.user || state.user.role !== "moderator") return;
+      if (!body || !isModUser(state.user)) return;
 
       const comp = state.competitions[state.selectedComp] || { id: state.selectedComp, is_active: false };
       const compTeams = state.teams.filter((x) => x.comp_id === state.selectedComp);
@@ -3803,7 +3728,7 @@
     }
 
     async function modToggleLive(compId) {
-      if (!state.user || state.user.role !== "moderator") return;
+      if (!isModUser(state.user)) return;
       const cur = state.competitions[compId] || { id: compId, is_active: false };
       const nextActive = !cur.is_active;
       const startedAt = nextActive ? new Date().toISOString() : null;
@@ -3812,13 +3737,17 @@
       renderModSheet();
       render();
       if (sb) {
-        await sb.from("comp_state").upsert({ id: compId, is_active: nextActive, started_at: startedAt });
+        const { error } = await sb.from("comp_state").upsert({ id: compId, is_active: nextActive, started_at: startedAt });
+        if (error) {
+          showToast("DB xatolik: " + error.message);
+          return;
+        }
       }
       showToast(nextActive ? "Jonli efir yoqildi" : "Efir tugatildi");
     }
 
     async function modAdjustTeam(teamId, deltaPts, status) {
-      if (!state.user || state.user.role !== "moderator") return;
+      if (!isModUser(state.user)) return;
       const tm = state.teams.find((x) => x.id === teamId);
       if (!tm) return;
       tm.points = Math.max(0, (tm.points || 0) + deltaPts);
@@ -3830,34 +3759,43 @@
       renderModSheet();
       render();
       if (sb) {
-        await sb.from("comp_teams").update({
+        const { error } = await sb.from("comp_teams").update({
           points: tm.points,
           round2_correct: tm.round2_correct,
           latest_answer: tm.latest_answer
         }).eq("id", teamId);
+        if (error) showToast("DB xatolik: " + error.message);
       }
     }
 
     async function modDeleteChat(msgId) {
-      if (!state.user || state.user.role !== "moderator") return;
+      if (!isModUser(state.user)) return;
       state.chat = state.chat.filter((m) => m.id !== msgId);
       localStorage.setItem("mock_comp_chat", JSON.stringify(state.chat));
       renderModSheet();
       render();
       if (sb) {
-        await sb.from("comp_chat").delete().eq("id", msgId);
+        const { error } = await sb.from("comp_chat").delete().eq("id", msgId);
+        if (error) {
+          showToast("DB xatolik: " + error.message);
+          return;
+        }
       }
       showToast("Xabar o'chirildi");
     }
 
     async function modBanDevice(deviceId) {
-      if (!state.user || state.user.role !== "moderator") return;
+      if (!isModUser(state.user)) return;
       const rec = { device_id: deviceId, status: "banned", muted_until: null };
       state.restrictedDevices = [...state.restrictedDevices.filter((r) => r.device_id !== deviceId), rec];
       localStorage.setItem("mock_comp_restricted", JSON.stringify(state.restrictedDevices));
       renderModSheet();
       if (sb) {
-        await sb.from("comp_restricted_devices").upsert(rec);
+        const { error } = await sb.from("comp_restricted_devices").upsert(rec);
+        if (error) {
+          showToast("DB xatolik: " + error.message);
+          return;
+        }
       }
       showToast(`${deviceId} bloklandi`);
     }
